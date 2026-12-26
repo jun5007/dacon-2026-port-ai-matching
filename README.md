@@ -4,7 +4,7 @@
 
 Selective-ensemble entity matching that links noisy port-call records to a vessel catalog. This repository contains the final gating policy and packaging tools, not the full training pipeline.
 
-[DACON 대회](https://dacon.io/competitions/official/236771/overview/) · [공식 리더보드](https://dacon.io/competitions/official/236771/leaderboard) · [DACON 프로필 (리하르)](https://dacon.io/myprofile/538894/competition) · [포트폴리오](https://jun5007.github.io/ko/) · [GitHub 프로필](https://github.com/jun5007)
+[DACON 대회](https://dacon.io/competitions/official/236771/overview/) · [데이터](https://dacon.io/competitions/official/236771/data) · [평가 기준](https://dacon.io/competitions/official/236771/overview/evaluation) · [공식 리더보드](https://dacon.io/competitions/official/236771/leaderboard) · [DACON 프로필 (리하르)](https://dacon.io/myprofile/538894/competition) · [포트폴리오](https://jun5007.github.io/ko/) · [GitHub 프로필](https://github.com/jun5007)
 
 ## 30초 요약 / At a glance
 
@@ -14,6 +14,7 @@ Selective-ensemble entity matching that links noisy port-call records to a vesse
 | Public | 제출 기록 최고 **0.8809476044** |
 | 최종 점수 | 미확인 |
 | 제출 기록 | 92회 |
+| 평가 기준 | 0.7 × 한글 기록 정확도 + 0.3 × 비한글 기록 정확도 ([공식 설명](https://dacon.io/competitions/official/236771/overview/evaluation)) |
 | 대회 기간 | 2026.10.12 ~ 2026.11.02 |
 | 공개 범위 | 최종 정책 코드 · 패키징 도구 · 실험 기록 |
 

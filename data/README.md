@@ -1,5 +1,7 @@
 # 데이터 준비 / Data setup
 
+공식 페이지: [데이터](https://dacon.io/competitions/official/236771/data) · [평가 기준](https://dacon.io/competitions/official/236771/overview/evaluation) · [리더보드](https://dacon.io/competitions/official/236771/leaderboard)
+
 대회 원본 데이터는 이 저장소에서 배포하지 않습니다. 대회 이용 조건을 확인한 뒤 공식 페이지에서 직접 받아 로컬에만 보관하세요.
 
 | 파일 | 용도 |
