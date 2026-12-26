@@ -1,0 +1,30 @@
+date,artifact,public_score,note
+2026-10-19,submit_v38.zip,0.8480263158,new evaluation baseline
+2026-10-19,submit_v39.zip,0.8318916686,independent branch regression
+2026-10-19,submit_v40.zip,0.7213240500,neural pair regression
+2026-10-20,submit_v41.zip,0.6612963181,cross-view regression
+2026-10-20,submit_v42.zip,0.5706484541,multilingual model regression
+2026-10-20,submit_v43.zip,0.8506578947,recovery model
+2026-10-20,submit_v44.zip,0.8559210526,strong baseline family
+2026-10-20,submit_v45.zip,0.8296052632,phonetic branch regression
+2026-10-21,submit_v46.zip,0.8559210526,no public change
+2026-10-21,submit_v49.zip,0.8559210526,no public change
+2026-10-21,submit_v50.zip,0.7579050625,Korean-specialized regression
+2026-10-21,submit_v51.zip,0.8013261152,language specialist regression
+2026-10-22,submit_v52.zip,0.8248687161,independent model regression
+2026-10-22,submit_v54.zip,0.8762685863,major recovery
+2026-10-22,submit_v55.zip,0.8281891669,alias ranker regression
+2026-10-23,submit_v57.zip,0.8716441468,consensus candidate
+2026-10-23,submit_v59.zip,0.8762685863,matched V54
+2026-10-24,submit_v62.zip,0.8763526670,alias and metadata improvement
+2026-10-25,submit_v75_highconf.zip,0.8764367477,high-confidence gate
+2026-10-25,submit_v80_consensus.zip,0.8765208284,independent consensus gate
+2026-10-26,submit_v84_gt.zip,0.8765208284,no public change
+2026-10-27,d27_o91.zip,0.8766594878,day-27 first batch best
+2026-10-27,d27b_g87.zip,0.8785933443,day-27 second batch best
+2026-10-28,d28_05_t91.zip,0.8785933443,no public change
+2026-10-29,d29_08_asymbol.zip,0.8799386358,assignment-symbol consensus
+2026-10-30,d30_06_symstrict.zip,0.8804431201,strict symbolic consensus
+2026-10-31,d31_09_prod40.zip,0.8808635237,margin-product threshold
+2026-11-01,d01_01_p40a.zip,0.8809476044,final best
+

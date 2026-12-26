@@ -1,0 +1,6 @@
+# Large artifacts are not stored in this Git repository.
+# Use these digests to identify the exact files used in the final result.
+
+1442487dff88219460d187a6e5fa3c16a3b730e98d6bb3deea73297ec202ebc3  d01_01_p40a.zip
+344a53d138f46c5e2122cee45f7d2b30b4c9111199879d20729be7844630b897  d31_09_prod40.zip
+

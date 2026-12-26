@@ -1,7 +1,9 @@
 # Local datasets and model artifacts
-data/
+data/*
+!data/README.md
 open/
 *.csv
+!reports/public_score_history.csv
 *.csv.gz
 *.xlsx
 *.zip
@@ -12,6 +14,7 @@ open/
 *.pkl
 *.joblib
 models/
+output/
 outputs/
 submissions/
 __pycache__/
