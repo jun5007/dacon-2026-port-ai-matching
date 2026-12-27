@@ -24,7 +24,18 @@ Selective-ensemble entity matching that links noisy port-call records to a vesse
 
 입출항 기록의 선명·호출부호·총톤수에는 오타와 표기 차이가 많습니다. 각 기록을 선박 카탈로그의 `vessel_id` 하나에 연결하는 문제입니다.
 
-카탈로그 검색 → 후보 랭킹 → 여러 모델의 합의 확인 → 근거가 충분할 때만 기본 예측 교체
+```mermaid
+flowchart LR
+  A["입출항 기록<br/>선명·호출부호·총톤수"] --> B["선박 카탈로그 검색"]
+  B --> C["후보 랭킹<br/>기본 모델과 하위 모델"]
+  C --> D{"최종 정책 p40a<br/>모델 합의 조건 충족?"}
+  D -->|예| E["합의한 후보로 교체"]
+  D -->|아니요| F["기본 예측 유지"]
+  E --> G["vessel_id 제출"]
+  F --> G
+```
+
+이 저장소에는 최종 정책과 패키징 코드만 있고 검색·랭킹 모델은 포함하지 않습니다.
 
 최종 정책 `p40a`는 기본 모델의 예측을 유지하다가, 선명에 한글이 없는 기록에서 아래 조건 중 하나를 만족할 때만 예측을 바꿉니다.
 
@@ -47,6 +58,10 @@ Selective-ensemble entity matching that links noisy port-call records to a vesse
 D31은 0.8808635237, p40a는 0.8809476044입니다. 성능이 떨어진 실험까지 [점수 기록](reports/public_score_history.csv)에 남겼습니다.
 
 ![DACON 최종 제출 화면](docs/assets/final_public_score.png)
+
+## 데이터 / Data
+
+입력은 예측할 기록 `test.csv`와 선박 카탈로그 `vessel_catalog.csv`입니다. 출처는 [DACON 대회 데이터](https://dacon.io/competitions/official/236771/data)이며 저장소에는 포함하지 않습니다. 자세한 내용은 [데이터 준비](data/README.md)에 있습니다.
 
 ## 코드 및 문서 / Repository guide
 
