@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import py_compile
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -35,17 +36,28 @@ def verify(archive_path: Path, test: Path | None, catalog: Path | None) -> None:
         raise FileNotFoundError(archive_path)
 
     with zipfile.ZipFile(archive_path) as archive:
-        broken = archive.testzip()
-        if broken is not None:
-            raise RuntimeError(f"CRC verification failed: {broken}")
-        members = {member.filename for member in archive.infolist() if not member.is_dir()}
+        entries = archive.infolist()
+        names = [member.filename for member in entries if not member.is_dir()]
+        if len(names) != len(set(names)):
+            raise RuntimeError("Duplicate archive members")
+        members = set(names)
         missing = EXPECTED_MEMBERS - members
         if missing:
             raise RuntimeError(f"Missing archive members: {sorted(missing)}")
 
+        if members != EXPECTED_MEMBERS or any(
+            stat.S_ISLNK(member.external_attr >> 16)
+            or (member.is_dir() and member.filename != "model/")
+            for member in entries
+        ):
+            raise RuntimeError("Unexpected archive members or symlink")
+        broken = archive.testzip()
+        if broken is not None:
+            raise RuntimeError(f"CRC verification failed: {broken}")
+
         with tempfile.TemporaryDirectory(prefix="vessel-verify-") as temporary:
             root = Path(temporary)
-            archive.extractall(root)
+            archive.extractall(root, members=sorted(EXPECTED_MEMBERS))
             py_compile.compile(str(root / "script.py"), doraise=True)
 
             print("crc=true")
