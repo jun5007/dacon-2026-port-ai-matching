@@ -23,6 +23,8 @@ def sha256(path: Path) -> str:
 
 
 def build(base: Path, output: Path) -> None:
+    if base.resolve() == output.resolve():
+        raise ValueError("Output must not overwrite the base archive")
     if not base.is_file():
         raise FileNotFoundError(base)
     if not POLICY.is_file() or not REQUIREMENTS.is_file():
