@@ -13,7 +13,6 @@ import time
 import zipfile
 from pathlib import Path
 
-import pandas as pd
 
 
 EXPECTED_MEMBERS = {
@@ -85,6 +84,7 @@ def verify(archive_path: Path, test: Path | None, catalog: Path | None) -> None:
             if process.returncode:
                 raise RuntimeError(process.stderr[-8000:])
 
+            import pandas as pd
             prediction = pd.read_csv(root / "output" / "submission.csv")
             expected = pd.read_csv(test)
             if list(prediction.columns) != ["sample_id", "target_vessel_id"]:
