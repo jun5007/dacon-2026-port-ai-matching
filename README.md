@@ -1,3 +1,5 @@
+**한국어 / Original** · [English overview](README_EN.md)
+
 # 2026 Port AI Entity Matching
 
 **항만 문제해결을 위한 AI 기술 공모전** · 개인 참가 · 최종 제출 정책 코드
